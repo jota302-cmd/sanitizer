@@ -80,15 +80,15 @@
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             z-index: 1000;
-            padding: 2rem;
+            padding: 1rem;
             align-items: center;
             justify-content: center;
         }
 
         .modal-content {
-            max-width: 800px;
+            max-width: 600px;
             width: 100%;
-            max-height: 80vh;
+            max-height: 85vh;
             overflow-y: auto;
             position: relative;
             border-top: 2px solid var(--cyan-electric);
@@ -121,9 +121,22 @@
             background-color: var(--cyan-electric);
             border-radius: 10px;
         }
-        
+
         .toggle-dot {
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--cyan-electric);
         }
     </style>
 </head>
@@ -135,7 +148,7 @@
             <a href="https://optimicrotools.com" title="Go to Home / Ir al Inicio"
                 class="flex items-center gap-2 hover:opacity-80 transition-opacity duration-300">
                 <div
-                    class="w-8 h-8 rounded bg-cyan-electric flex items-center justify-center font-bold text-black text-xl">
+                    class="w-10 h-10 rounded bg-cyan-electric flex items-center justify-center font-bold text-black text-2xl shadow-[0_0_15px_rgba(6,182,212,0.4)]">
                     O</div>
                 <span class="font-bold text-xl tracking-tighter uppercase">OptiMicro<span
                         class="text-cyan-electric text-xs align-top ml-0.5">Tools</span></span>
@@ -166,50 +179,57 @@
     <!-- Main Content -->
     <main class="flex-grow max-w-4xl mx-auto px-6 pb-20 w-full">
         <header class="text-center mb-10 space-y-4">
-            <h1 id="main-title" class="text-3xl md:text-5xl font-bold tracking-tight">Agentic-Prompt <span
+            <h1 id="main-title" class="text-4xl md:text-6xl font-extrabold tracking-tight">Agentic-Prompt <span
                     class="text-cyan-electric">Sanitizer</span></h1>
-            <p id="main-subtitle" class="text-gray-400 text-sm md:text-base max-w-2xl mx-auto">
+            <p id="main-subtitle" class="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto">
                 Clean sensitive data from your prompts before sharing them with LLMs.
             </p>
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 glass rounded-full border border-cyan-electric/20 text-cyan-electric text-xs font-medium">
-                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M2.166 4.9L10 1.55l7.834 3.35a1 1 0 01.666.945V10c0 5.824-4.532 10.9-10 11.9a11.97 11.97 0 01-10-11.9V5.845a1 1 0 01.666-.945zM10 3.17l-6 2.571V10c0 4.316 3.15 8.169 6 9.176 2.85-1.007 6-4.86 6-9.176V5.741l-6-2.571zM10 6a1 1 0 011 1v3a1 1 0 11-2 0V7a1 1 0 011-1zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+            <div
+                class="inline-flex items-center gap-2 px-4 py-2 glass rounded-full border border-cyan-electric/20 text-cyan-electric text-xs font-medium">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                        d="M2.166 4.9L10 1.55l7.834 3.35a1 1 0 01.666.945V10c0 5.824-4.532 10.9-10 11.9a11.97 11.97 0 01-10-11.9V5.845a1 1 0 01.666-.945zM10 3.17l-6 2.571V10c0 4.316 3.15 8.169 6 9.176 2.85-1.007 6-4.86 6-9.176V5.741l-6-2.571zM10 6a1 1 0 011 1v3a1 1 0 11-2 0V7a1 1 0 011-1zm0 8a1 1 0 100-2 1 1 0 000 2z"
+                        clip-rule="evenodd" />
                 </svg>
                 <span id="privacy-badge">100% Local Processing</span>
             </div>
         </header>
 
-        <section class="space-y-6">
+        <section class="space-y-8">
             <!-- Input Area -->
-            <div class="space-y-2">
-                <label id="label-input" class="text-xs font-semibold uppercase tracking-wider text-gray-500 ml-1">Input Prompt</label>
-                <textarea id="prompt-input" 
-                    class="w-full h-48 glass rounded-2xl p-6 text-gray-200 placeholder-gray-600 focus:outline-none focus:border-cyan-electric/50 transition-colors resize-none"
+            <div class="space-y-3">
+                <label id="label-input" class="text-xs font-bold uppercase tracking-widest text-gray-500 ml-1">Input
+                    Prompt</label>
+                <textarea id="prompt-input"
+                    class="w-full h-48 glass rounded-2xl p-6 text-gray-200 placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-cyan-electric/30 transition-all resize-none"
                     placeholder="Paste your prompt here..."></textarea>
             </div>
 
             <!-- Action Button -->
             <div class="flex justify-center">
                 <button onclick="sanitizePrompt()"
-                    class="bg-cyan-electric text-black font-bold py-4 px-10 rounded-xl transition-all duration-300 btn-glow flex items-center gap-3">
+                    class="bg-cyan-electric text-black font-extrabold py-4 px-12 rounded-2xl transition-all duration-300 btn-glow flex items-center gap-3 active:scale-95 shadow-[0_0_20px_rgba(6,182,212,0.3)]">
                     <span id="btn-sanitize">Sanitize Prompt</span>
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 10V3L4 14h7v7l9-11h-7z" />
                     </svg>
                 </button>
             </div>
 
             <!-- Output Area -->
-            <div class="space-y-2 relative">
-                <label id="label-output" class="text-xs font-semibold uppercase tracking-wider text-gray-500 ml-1">Sanitized Result</label>
+            <div class="space-y-3 relative">
+                <label id="label-output"
+                    class="text-xs font-bold uppercase tracking-widest text-gray-500 ml-1">Sanitized Result</label>
                 <textarea id="prompt-output" readonly
-                    class="w-full h-48 glass rounded-2xl p-6 text-cyan-electric/80 cursor-default focus:outline-none resize-none"
+                    class="w-full h-48 glass rounded-2xl p-6 text-cyan-electric/90 cursor-default focus:outline-none resize-none border-cyan-electric/10"
                     placeholder="Results will appear here..."></textarea>
-                
+
                 <button id="btn-copy" onclick="copyResult()"
-                    class="absolute bottom-4 right-4 bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs px-4 py-2 rounded-lg transition-all flex items-center gap-2">
+                    class="absolute bottom-6 right-6 bg-white/5 hover:bg-white/10 border border-white/10 text-white text-xs px-5 py-2.5 rounded-xl transition-all flex items-center gap-2 backdrop-blur-md">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
                     </svg>
                     <span id="text-copy">Copy Result</span>
                 </button>
@@ -223,41 +243,45 @@
     </div>
 
     <!-- Footer -->
-    <footer class="border-t border-white/5 py-12 px-6">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-            <div class="text-center md:text-left">
+    <footer class="border-t border-white/5 py-12 px-6 bg-black/50">
+        <div
+            class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left">
+            <div>
                 <p class="text-sm text-gray-400">© 2026 <span class="font-bold text-white uppercase">OptiMicro<span
-                            class="text-cyan-electric">Tools</span></span></p>
+                            class="text-cyan-electric text-xs align-top">Tools</span></span></p>
                 <p id="footer-tag" class="text-xs text-gray-500 mt-1">Engineered for Performance & Privacy</p>
             </div>
 
-            <div class="flex gap-6">
+            <div class="flex flex-wrap justify-center gap-x-8 gap-y-4">
+                <a href="javascript:void(0)" onclick="openModal('support')" id="link-support"
+                    class="text-xs font-semibold text-gray-400 hover:text-cyan-electric transition-colors flex items-center gap-1.5 uppercase tracking-wider">
+                    Support Project</a>
+                <a href="javascript:void(0)" onclick="openModal('contact')" id="link-contact"
+                    class="text-xs font-semibold text-gray-400 hover:text-cyan-electric transition-colors flex items-center gap-1.5 uppercase tracking-wider">
+                    Contact</a>
                 <a href="javascript:void(0)" onclick="openModal('terms')" id="link-terms"
-                    class="text-xs text-gray-400 hover:text-cyan-electric transition-colors">Terms</a>
+                    class="text-xs font-semibold text-gray-400 hover:text-cyan-electric transition-colors flex items-center gap-1.5 uppercase tracking-wider">
+                    Terms</a>
                 <a href="javascript:void(0)" onclick="openModal('privacy')" id="link-privacy"
-                    class="text-xs text-gray-400 hover:text-cyan-electric transition-colors">Privacy</a>
+                    class="text-xs font-semibold text-gray-400 hover:text-cyan-electric transition-colors flex items-center gap-1.5 uppercase tracking-wider">
+                    Privacy</a>
             </div>
         </div>
     </footer>
 
-    <!-- Legal Modals -->
-    <div id="legal-modal" class="modal-overlay" onclick="handleBackdropClick(event)">
-        <div class="modal-content glass rounded-2xl relative">
+    <!-- Universal Modal -->
+    <div id="universal-modal" class="modal-overlay" onclick="handleBackdropClick(event)">
+        <div class="modal-content glass rounded-2xl relative shadow-[0_0_50px_rgba(0,0,0,0.5)]">
             <button onclick="closeModal()"
-                class="absolute top-6 right-6 text-gray-400 hover:text-cyan-electric transition-colors p-2"
+                class="absolute top-6 right-6 text-gray-400 hover:text-cyan-electric transition-colors p-2 z-10"
                 aria-label="Close">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
                 </svg>
             </button>
-            <div class="space-y-6">
-                <h2 id="modal-title" class="text-3xl font-bold text-cyan-electric"></h2>
-                <div id="modal-body" class="text-gray-300 leading-relaxed space-y-4"></div>
-                <div class="pt-8 flex justify-end">
-                    <button onclick="closeModal()"
-                        class="px-6 py-2 bg-cyan-electric/10 border border-cyan-electric text-cyan-electric rounded-lg font-semibold hover:bg-cyan-electric hover:text-black transition-all"
-                        id="modal-close-btn"></button>
-                </div>
+            <div id="modal-container" class="space-y-6">
+                <!-- Content injected via JS -->
             </div>
         </div>
     </div>
@@ -276,22 +300,21 @@
                 btnCopy: "Copy Result",
                 btnCopied: "Copied!",
                 footerTag: "Engineered for Performance & Privacy",
+                support: "Support Project",
+                contact: "Contact",
                 terms: "Terms",
                 privacy: "Privacy",
                 termsTitle: "Terms of Service",
-                termsBody: [
-                    "OptiMicroTools provides this sanitizer 'as is' without warranties.",
-                    "All processing happens locally in your browser. We do not store or transmit your prompts.",
-                    "You are responsible for verifying the output before use in sensitive contexts."
-                ],
                 privacyTitle: "Privacy Policy",
-                privacyBody: [
-                    "Your privacy is our priority. No prompt data ever leaves your computer.",
-                    "Everything is handled via local JavaScript. No backend storage is used.",
-                    "We use Google AdSense which may use cookies for personalized advertising."
-                ],
                 closeBtn: "Close",
-                adLabel: "Ads / Anuncio"
+                adLabel: "Ads / Anuncio",
+                contactTitle: "Official Contact",
+                supportTitle: "Support the Project",
+                usdtLabel: "USDT TRC20 Address:",
+                copyAddr: "Copy Address",
+                copySuccess: "Address Copied!",
+                invalidInput: "Please enter some text to sanitize.",
+                errorOccurred: "An unexpected error occurred during sanitization."
             },
             es: {
                 mainTitle: "Agentic-Prompt <span class='text-cyan-electric'>Sanitizer</span>",
@@ -305,25 +328,25 @@
                 btnCopy: "Copiar Resultado",
                 btnCopied: "¡Copiado!",
                 footerTag: "Diseñado para Rendimiento y Privacidad",
+                support: "Apoyar Proyecto",
+                contact: "Contacto",
                 terms: "Términos",
                 privacy: "Privacidad",
                 termsTitle: "Términos de Servicio",
-                termsBody: [
-                    "OptiMicroTools proporciona este sanitizador 'tal cual' sin garantías.",
-                    "Todo el procesamiento ocurre localmente en tu navegador. No guardamos ni transmitimos tus prompts.",
-                    "El usuario es responsable de verificar el resultado antes de usarlo en contextos sensibles."
-                ],
                 privacyTitle: "Política de Privacidad",
-                privacyBody: [
-                    "Tu privacidad es nuestra prioridad. Ningún dato de tus prompts sale de tu computadora.",
-                    "Todo se maneja vía JavaScript local. No se utiliza almacenamiento en el servidor.",
-                    "Usamos Google AdSense, que puede utilizar cookies para publicidad personalizada."
-                ],
                 closeBtn: "Cerrar",
-                adLabel: "Ads / Anuncio"
+                adLabel: "Ads / Anuncio",
+                contactTitle: "Contacto Oficial",
+                supportTitle: "Apoya el Proyecto",
+                usdtLabel: "Dirección USDT TRC20:",
+                copyAddr: "Copiar Dirección",
+                copySuccess: "¡Dirección Copiada!",
+                invalidInput: "Por favor, introduce algún texto para sanitizar.",
+                errorOccurred: "Ocurrió un error inesperado durante la sanitización."
             }
         };
 
+        const USDT_ADDRESS = "TE95Gtd8qTWnsEcqXxDEoQoKLNg2hMvVtV";
         let currentLang = localStorage.getItem('lang') || (navigator.language.startsWith('es') ? 'es' : 'en');
 
         function updateUI() {
@@ -333,17 +356,18 @@
             document.getElementById('privacy-badge').textContent = t.privacyBadge;
             document.getElementById('label-input').textContent = t.labelInput;
             document.getElementById('prompt-input').placeholder = t.placeholderInput;
-            document.getElementById('btn-sanitize').textContent = t.btnSanitize;
+            document.getElementById('btn-sanitize').querySelector('span').textContent = t.btnSanitize;
             document.getElementById('label-output').textContent = t.labelOutput;
             document.getElementById('prompt-output').placeholder = t.placeholderOutput;
             document.getElementById('text-copy').textContent = t.btnCopy;
             document.getElementById('footer-tag').textContent = t.footerTag;
+            document.getElementById('link-support').textContent = t.support;
+            document.getElementById('link-contact').textContent = t.contact;
             document.getElementById('link-terms').textContent = t.terms;
             document.getElementById('link-privacy').textContent = t.privacy;
 
             document.documentElement.lang = currentLang;
-            
-            // Ad labels
+
             document.querySelectorAll('.ad-slot').forEach(slot => {
                 slot.setAttribute('data-label', t.adLabel);
             });
@@ -360,37 +384,45 @@
 
         function sanitizePrompt() {
             const input = document.getElementById('prompt-input').value;
-            if (!input) return;
+            const outputArea = document.getElementById('prompt-output');
+            const t = translations[currentLang];
 
-            let sanitized = input;
+            if (!input.trim()) {
+                alert(t.invalidInput);
+                return;
+            }
 
-            // 1. Email Regex
-            const emailRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
-            sanitized = sanitized.replace(emailRegex, '[EMAIL]');
+            try {
+                let sanitized = input;
 
-            // 2. Phone Regex (various formats)
-            const phoneRegex = /(\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}/g;
-            sanitized = sanitized.replace(phoneRegex, '[PHONE]');
+                // 1. Email Regex
+                const emailRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
+                sanitized = sanitized.replace(emailRegex, '[EMAIL]');
 
-            // 3. IP Address Regex
-            const ipRegex = /\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/g;
-            sanitized = sanitized.replace(ipRegex, '[IP_ADDRESS]');
+                // 2. Phone Regex
+                const phoneRegex = /(\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}/g;
+                sanitized = sanitized.replace(phoneRegex, '[PHONE]');
 
-            // 4. API Keys (Basic detection: long alphanumeric strings)
-            // Common patterns: sk-..., key-..., or just long random strings
-            const apiKeyRegex = /\b(sk-)?[a-zA-Z0-9]{32,}\b/g;
-            sanitized = sanitized.replace(apiKeyRegex, '[API_KEY]');
+                // 3. IP Address
+                const ipRegex = /\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/g;
+                sanitized = sanitized.replace(ipRegex, '[IP_ADDRESS]');
 
-            // 5. Basic Proper Names (Heuristic: Capitalized words not at start of string or after period)
-            // Rules: Word starting with Upper Case, preceded by a space, and not the word "I"
-            // This is a rough heuristic as requested.
-            const nameHeuristic = /(?<=\s)([A-Z][a-z]+)\b/g;
-            sanitized = sanitized.replace(nameHeuristic, (match) => {
-                const commonExclusions = ['The', 'And', 'But', 'For', 'With', 'That', 'This'];
-                return commonExclusions.includes(match) ? match : '[NAME]';
-            });
+                // 4. API Keys
+                const apiKeyRegex = /\b(sk-)?([a-zA-Z0-9]{32,}|[a-zA-Z0-9]{20,})\b/g;
+                sanitized = sanitized.replace(apiKeyRegex, '[API_KEY]');
 
-            document.getElementById('prompt-output').value = sanitized;
+                // 5. Name Heuristic
+                const nameHeuristic = /(?<=\s)([A-Z][a-z]+)\b/g;
+                sanitized = sanitized.replace(nameHeuristic, (match) => {
+                    const commonExclusions = ['The', 'And', 'But', 'For', 'With', 'That', 'This', 'Input', 'Result', 'I', 'AI', 'LLM'];
+                    return commonExclusions.includes(match) ? match : '[NAME]';
+                });
+
+                outputArea.value = sanitized;
+            } catch (error) {
+                console.error("Sanitization error:", error);
+                alert(t.errorOccurred);
+            }
         }
 
         function copyResult() {
@@ -408,42 +440,106 @@
             });
         }
 
-        // Modals
+        const modalContent = {
+            support: (t) => `
+                <h2 class="text-3xl font-extrabold text-cyan-electric">${t.supportTitle}</h2>
+                <div class="space-y-4">
+                    <a href="https://www.buymeacoffee.com/jota302" target="_blank" class="glass-card flex items-center gap-4 group">
+                        <div class="w-10 h-10 bg-yellow-400 rounded-lg flex items-center justify-center text-black font-bold">☕</div>
+                        <div>
+                            <p class="font-bold">Buy Me a Coffee</p>
+                            <p class="text-xs text-gray-400">Support the development of free tools</p>
+                        </div>
+                    </a>
+                    <a href="https://paypal.me/jota302" target="_blank" class="glass-card flex items-center gap-4 group">
+                        <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">PP</div>
+                        <div>
+                            <p class="font-bold">PayPal</p>
+                            <p class="text-xs text-gray-400">Quick and secure tip</p>
+                        </div>
+                    </a>
+                    <div class="glass-card space-y-3">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center text-white font-bold">₮</div>
+                            <div>
+                                <p class="font-bold">Crypto (USDT TRC20)</p>
+                                <p class="text-xs text-gray-400">Decentralized support</p>
+                            </div>
+                        </div>
+                        <div class="bg-black/40 p-3 rounded-lg border border-white/10 flex justify-between items-center gap-2">
+                            <code class="text-xs text-cyan-electric/80 break-all">${USDT_ADDRESS}</code>
+                            <button onclick="copyUSDT(this)" class="bg-cyan-electric/10 hover:bg-cyan-electric text-cyan-electric hover:text-black text-[10px] px-3 py-1.5 rounded-md transition-all font-bold shrink-0 uppercase">${t.copyAddr}</button>
+                        </div>
+                    </div>
+                </div>
+            `,
+            contact: (t) => `
+                <h2 class="text-3xl font-extrabold text-cyan-electric">${t.contactTitle}</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <a href="https://x.com/optimicrotools" target="_blank" class="glass-card flex flex-col items-center gap-4 text-center group">
+                        <div class="w-14 h-14 bg-white/5 rounded-full flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">𝕏</div>
+                        <div>
+                            <p class="font-bold">Twitter / X</p>
+                            <p class="text-xs text-gray-400">@optimicrotools</p>
+                        </div>
+                    </a>
+                    <a href="mailto:jota302@gmail.com" class="glass-card flex flex-col items-center gap-4 text-center group">
+                        <div class="w-14 h-14 bg-cyan-electric/10 rounded-full flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">✉️</div>
+                        <div>
+                            <p class="font-bold">Email</p>
+                            <p class="text-xs text-gray-400">jota302@gmail.com</p>
+                        </div>
+                    </a>
+                </div>
+            `,
+            terms: (t) => `
+                <h2 class="text-3xl font-extrabold text-cyan-electric">${t.termsTitle}</h2>
+                <div class="text-gray-300 leading-relaxed space-y-4 text-sm">
+                    <p><strong>1. Usage:</strong> OptiMicroTools provides this sanitizer for local use. No warranties are provided for the removal of all possible PII.</p>
+                    <p><strong>2. Privacy:</strong> Data processing is 100% client-side. No prompt data is sent to our servers.</p>
+                    <p><strong>3. Responsibility:</strong> Users are responsible for verifying the output before use.</p>
+                </div>
+            `,
+            privacy: (t) => `
+                <h2 class="text-3xl font-extrabold text-cyan-electric">${t.privacyTitle}</h2>
+                <div class="text-gray-300 leading-relaxed space-y-4 text-sm">
+                    <p><strong>1. Data Collection:</strong> We do not collect, store, or share your input text.</p>
+                    <p><strong>2. Local Execution:</strong> All sanitization logic runs entirely in your browser.</p>
+                    <p><strong>3. Third Parties:</strong> We use Google AdSense for monetization, which may use cookies for advertising purposes.</p>
+                </div>
+            `
+        };
+
         function openModal(type) {
-            const modal = document.getElementById('legal-modal');
+            const modal = document.getElementById('universal-modal');
+            const container = document.getElementById('modal-container');
             const t = translations[currentLang];
-            const title = document.getElementById('modal-title');
-            const body = document.getElementById('modal-body');
 
-            body.innerHTML = '';
-            if (type === 'terms') {
-                title.textContent = t.termsTitle;
-                t.termsBody.forEach(text => {
-                    const p = document.createElement('p');
-                    p.textContent = text;
-                    body.appendChild(p);
-                });
-            } else {
-                title.textContent = t.privacyTitle;
-                t.privacyBody.forEach(text => {
-                    const p = document.createElement('p');
-                    p.textContent = text;
-                    body.appendChild(p);
-                });
-            }
-
-            document.getElementById('modal-close-btn').textContent = t.closeBtn;
+            container.innerHTML = modalContent[type](t);
             modal.style.display = 'flex';
             document.body.classList.add('modal-open');
         }
 
         function closeModal() {
-            document.getElementById('legal-modal').style.display = 'none';
+            document.getElementById('universal-modal').style.display = 'none';
             document.body.classList.remove('modal-open');
         }
 
+        function copyUSDT(btn) {
+            const t = translations[currentLang];
+            navigator.clipboard.writeText(USDT_ADDRESS).then(() => {
+                const originalText = btn.textContent;
+                btn.textContent = t.copySuccess;
+                btn.classList.add('bg-cyan-electric', 'text-black');
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.classList.remove('bg-cyan-electric', 'text-black');
+                }, 2000);
+            });
+        }
+
         function handleBackdropClick(e) {
-            if (e.target.id === 'legal-modal') closeModal();
+            if (e.target.id === 'universal-modal') closeModal();
         }
 
         window.addEventListener('keydown', (e) => {

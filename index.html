@@ -173,7 +173,7 @@
 
     <!-- Top Ad Slot -->
     <div class="max-w-4xl mx-auto w-full px-6 py-6">
-        <div class="ad-slot w-full rounded-lg" data-label="Ads / Anuncio"></div>
+        <div class="ad-slot w-full rounded-lg min-h-[90px]" data-label="Ads / Anuncio"></div>
     </div>
 
     <!-- Main Content -->
@@ -239,8 +239,95 @@
 
     <!-- Bottom Ad Slot -->
     <div class="max-w-4xl mx-auto w-full px-6 py-8">
-        <div class="ad-slot w-full rounded-lg" data-label="Ads / Anuncio"></div>
+        <div class="ad-slot w-full rounded-lg min-h-[90px]" data-label="Ads / Anuncio"></div>
     </div>
+
+    <!-- About this Tool Section -->
+    <section class="max-w-4xl mx-auto px-6 pb-20 w-full">
+        <div class="glass rounded-3xl p-8 md:p-12 border border-white/10 space-y-10 font-[Inter]">
+            <div class="space-y-4">
+                <h2 id="about-title" class="text-3xl font-extrabold text-[#06B6D4]">Technical Insights: How
+                    Agentic-Prompt Sanitizer
+                    Works</h2>
+                <p id="about-desc" class="text-gray-300 leading-relaxed text-sm md:text-base">
+                    The Agentic-Prompt Sanitizer is engineered to act as a secure gateway between your sensitive
+                    intellectual property and Large Language Models (LLMs). By utilizing sophisticated regular
+                    expression (Regex) engines and heuristic pattern matching, the tool identifies and redacts
+                    Personally Identifiable Information (PII) such as email addresses, phone numbers, IP addresses, and
+                    API keys. This process ensures that your prompts remain functional for AI tasks while eliminating
+                    the risk of accidental data exposure. It is a critical utility for developers, researchers, and
+                    privacy-conscious users who need to maintain strict data governance without slowing down their
+                    AI-driven workflows.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card p-6 space-y-3">
+                    <div class="text-[#06B6D4] font-bold text-xl">01</div>
+                    <h3 id="step1-title" class="font-bold text-white uppercase text-xs tracking-widest">Initial
+                        Interaction</h3>
+                    <p id="step1-desc" class="text-xs text-gray-400">Paste your raw prompt containing potential
+                        sensitive data into the
+                        secure input terminal.</p>
+                </div>
+                <div class="glass-card p-6 space-y-3">
+                    <div class="text-[#06B6D4] font-bold text-xl">02</div>
+                    <h3 id="step2-title" class="font-bold text-white uppercase text-xs tracking-widest">Process &
+                        Configuration</h3>
+                    <p id="step2-desc" class="text-xs text-gray-400">The tool scans the text locally using advanced
+                        detection patterns
+                        to identify PII clusters.</p>
+                </div>
+                <div class="glass-card p-6 space-y-3">
+                    <div class="text-[#06B6D4] font-bold text-xl">03</div>
+                    <h3 id="step3-title" class="font-bold text-white uppercase text-xs tracking-widest">Export Results
+                    </h3>
+                    <p id="step3-desc" class="text-xs text-gray-400">Obtain the sanitized result immediately and copy it
+                        with one click
+                        for use in any LLM.</p>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-8 space-y-4">
+                <div class="flex items-center gap-3 text-[#06B6D4]">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                    <h3 id="security-title" class="font-bold text-lg uppercase tracking-tight">Security and Privacy</h3>
+                </div>
+                <p id="security-desc" class="text-sm text-gray-400">
+                    Privacy is the core pillar of this tool. All processing is strictly <strong>Client-Side Processing
+                        (JavaScript/WASM)</strong>, leveraging JavaScript within your browser. No prompt data, sensitive
+                    information, or results are ever transmitted to external servers or logged in our databases. Your
+                    data never leaves your machine.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
+                <div class="space-y-2">
+                    <h4 id="faq1-q" class="text-white font-semibold flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#06B6D4]"></span>
+                        Does it work with any LLM?
+                    </h4>
+                    <p id="faq1-a" class="text-xs text-gray-500 leading-relaxed">
+                        Yes. The output is universal plain text that can be used with OpenAI GPT-4, Anthropic Claude,
+                        Google Gemini, or any local LLM setup.
+                    </p>
+                </div>
+                <div class="space-y-2">
+                    <h4 id="faq2-q" class="text-white font-semibold flex items-center gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#06B6D4]"></span>
+                        Is the detection 100% accurate?
+                    </h4>
+                    <p id="faq2-a" class="text-xs text-gray-500 leading-relaxed">
+                        Our engine identifies most standard PII formats. However, we always recommend a quick manual
+                        review for niche data types.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Footer -->
     <footer class="border-t border-white/5 py-12 px-6 bg-black/50">
@@ -314,7 +401,21 @@
                 copyAddr: "Copy Address",
                 copySuccess: "Address Copied!",
                 invalidInput: "Please enter some text to sanitize.",
-                errorOccurred: "An unexpected error occurred during sanitization."
+                errorOccurred: "An unexpected error occurred during sanitization.",
+                aboutTitle: "Technical Insights: How Agentic-Prompt Sanitizer Works",
+                aboutDesc: "The Agentic-Prompt Sanitizer is engineered to act as a secure gateway between your sensitive intellectual property and Large Language Models (LLMs). By utilizing sophisticated regular expression (Regex) engines and heuristic pattern matching, the tool identifies and redacts Personally Identifiable Information (PII) such as email addresses, phone numbers, IP addresses, and API keys. This process ensures that your prompts remain functional while eliminating the risk of accidental data exposure.",
+                step1Title: "Initial Interaction",
+                step1Desc: "Paste your raw prompt containing potential sensitive data into the secure input terminal.",
+                step2Title: "Process & Configuration",
+                step2Desc: "The tool scans the text locally using advanced detection patterns to identify PII clusters.",
+                step3Title: "Export Results",
+                step3Desc: "Obtain the sanitized result immediately and copy it with one click for use in any LLM.",
+                securityTitle: "Security and Privacy",
+                securityDesc: "Privacy is the core pillar of this tool. All processing is strictly <strong>Client-Side Processing (JavaScript/WASM)</strong>, leveraging JavaScript within your browser. No prompt data or sensitive information is ever transmitted to external servers.",
+                faq1Q: "Does it work with any LLM?",
+                faq1A: "Yes. The output is universal plain text that can be used with OpenAI GPT-4, Anthropic Claude, Google Gemini, or any local LLM setup.",
+                faq2Q: "Is the detection 100% accurate?",
+                faq2A: "Our engine identifies most standard PII formats. However, we always recommend a quick manual review for niche data types."
             },
             es: {
                 mainTitle: "Agentic-Prompt <span class='text-cyan-electric'>Sanitizer</span>",
@@ -342,7 +443,21 @@
                 copyAddr: "Copiar Dirección",
                 copySuccess: "¡Dirección Copiada!",
                 invalidInput: "Por favor, introduce algún texto para sanitizar.",
-                errorOccurred: "Ocurrió un error inesperado durante la sanitización."
+                errorOccurred: "Ocurrió un error inesperado durante la sanitización.",
+                aboutTitle: "Technical Insights: How Agentic-Prompt Sanitizer Works",
+                aboutDesc: "El Agentic-Prompt Sanitizer está diseñado para actuar como una pasarela segura entre su propiedad intelectual sensible y los Modelos de Lenguaje Extensos (LLMs). Mediante el uso de motores de expresiones regulares (Regex) sofisticados y coincidencia de patrones heurísticos, la herramienta identifica y redacta Información de Identificación Personal (PII).",
+                step1Title: "Paso 1: Interacción inicial",
+                step1Desc: "Pegue su prompt original con datos potencialmente sensibles en la terminal de entrada segura.",
+                step2Title: "Paso 2: Configuración o carga",
+                step2Desc: "La herramienta analiza el texto localmente utilizando patrones de detección avanzados para identificar grupos de PII.",
+                step3Title: "Paso 3: Obtención y exportación",
+                step3Desc: "Obtenga el resultado sanitizado de inmediato y cópielo con un clic para usarlo en cualquier LLM.",
+                securityTitle: "Seguridad y Privacidad",
+                securityDesc: "La privacidad es el pilar central de esta herramienta. Todo el procesamiento es estrictamente <strong>Procesamiento del Lado del Cliente (JavaScript/WASM)</strong>, aprovechando JavaScript dentro de su navegador. Ningún dato de prompt o información sensible se transmite nunca a servidores externos.",
+                faq1Q: "¿Funciona con cualquier LLM?",
+                faq1A: "Sí. El resultado es texto plano universal que se puede usar con OpenAI GPT-4, Anthropic Claude, Google Gemini o cualquier configuración de LLM local.",
+                faq2Q: "¿Es la detección 100% precisa?",
+                faq2A: "Nuestro motor identifica la mayoría de los formatos PII estándar. Sin embargo, siempre recomendamos una revisión manual rápida para tipos de datos específicos."
             }
         };
 
@@ -371,6 +486,22 @@
             document.querySelectorAll('.ad-slot').forEach(slot => {
                 slot.setAttribute('data-label', t.adLabel);
             });
+
+            // Update About Section
+            document.getElementById('about-title').textContent = t.aboutTitle;
+            document.getElementById('about-desc').textContent = t.aboutDesc;
+            document.getElementById('step1-title').textContent = t.step1Title;
+            document.getElementById('step1-desc').textContent = t.step1Desc;
+            document.getElementById('step2-title').textContent = t.step2Title;
+            document.getElementById('step2-desc').textContent = t.step2Desc;
+            document.getElementById('step3-title').textContent = t.step3Title;
+            document.getElementById('step3-desc').textContent = t.step3Desc;
+            document.getElementById('security-title').textContent = t.securityTitle;
+            document.getElementById('security-desc').innerHTML = t.securityDesc;
+            document.getElementById('faq1-q').textContent = t.faq1Q;
+            document.getElementById('faq1-a').textContent = t.faq1A;
+            document.getElementById('faq2-q').textContent = t.faq2Q;
+            document.getElementById('faq2-a').textContent = t.faq2A;
 
             const circle = document.getElementById('toggle-circle');
             circle.style.transform = currentLang === 'es' ? 'translateX(20px)' : 'translateX(0)';
